@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>TRIORA | Fashion Store</title>
+
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+  </head>
+
+  <body>
+    <div class="page-container">
+      <header>
+        <a href="index.html" class="logo">
+          <img class="logo-mark" src="favicon.png" width="30" height="30" alt="TRIORA logo" />
+          <span class="logo-text">TRIORA</span>
+        </a>
+
+        <nav>
+          <a href="index.html" class="active">Home</a>
+          <a href="shop.html">Shop</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <div class="hero-content">
+          <span class="eyebrow">SS26 — New Arrivals</span>
+
+          <h1>Wear <em>Confidence.</em></h1>
+
+          <p>
+            Discover trendy outfits curated for every style. Affordable.
+            Elegant. Made for you.
+          </p>
+
+          <a href="shop.html" class="btn-link"> Shop Now </a>
+        </div>
+      </section>
+
+      <div class="marquee">
+        <div class="marquee-track">
+          <span>New Arrivals</span>
+          <span>Wear Confidence</span>
+          <span>Limited Edit</span>
+          <span>Free Shipping Over Rs. 2000</span>
+          <span>New Arrivals</span>
+          <span>Wear Confidence</span>
+          <span>Limited Edit</span>
+          <span>Free Shipping Over Rs. 2000</span>
+        </div>
+      </div>
+
+      <section class="featured">
+        <span class="eyebrow" style="display: block; text-align: center"
+          >Curated For You</span
+        >
+
+        <h2 class="section-heading">Featured Products</h2>
+
+        <div class="products" data-pb-grid="" data-pb-limit="3">
+          <p class="cart-empty">Loading products…</p>
+        </div>
+      </section>
+
+      <section class="offer">
+        <span class="eyebrow">Limited Time</span>
+
+        <h2>New Season, New Style</h2>
+
+        <p>Fashion that makes you feel confident.</p>
+      </section>
+
+      <footer>
+        <p>© 2026 TRIORA Fashion</p>
+      </footer>
+    </div>
+
+    <a href="cart.html" class="cart-bubble" aria-label="View cart">
+      <svg
+        class="cart-bubble-icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+        <path d="M3 6h18" />
+        <path d="M16 10a4 4 0 0 1-8 0" />
+      </svg>
+      <span class="cart-count">0</span>
+    </a>
+
+    <script src="script.js"></script>
+    <script src="pb-config.js"></script>
+    <script src="pb-products.js"></script>
+  </body>
+</html>

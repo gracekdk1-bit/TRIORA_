@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin | TRIORA</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <style>
+      /* A few admin-only styles, kept separate from style.css since
+         this page isn't part of the public site. */
+      .admin-wrap {
+        max-width: 1000px;
+        margin: 40px auto;
+        padding: 0 25px;
+      }
+      .admin-section {
+        background: var(--color-bg-container);
+        border-radius: var(--radius-lg);
+        padding: 30px;
+        margin-bottom: 30px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      }
+      .admin-section h2 {
+        font-family: var(--font-heading);
+        font-size: 22px;
+        margin-bottom: 20px;
+      }
+      .admin-form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin-bottom: 14px;
+      }
+      .admin-form-row.full {
+        grid-template-columns: 1fr;
+      }
+      .admin-form input,
+      .admin-form textarea,
+      .admin-form select {
+        width: 100%;
+        padding: 12px 16px;
+        border: 1px solid rgba(0, 0, 0, 0.15);
+        border-radius: 8px;
+        font-size: 14px;
+        font-family: var(--font-body);
+      }
+      .admin-form label {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        color: #7c8a78;
+        margin-bottom: 6px;
+      }
+      table.admin-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+      table.admin-table th,
+      table.admin-table td {
+        text-align: left;
+        padding: 10px 8px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        vertical-align: top;
+      }
+      table.admin-table th {
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: #7c8a78;
+      }
+      .admin-table img {
+        width: 44px;
+        height: 44px;
+        object-fit: cover;
+        border-radius: 8px;
+      }
+      .btn-sm {
+        padding: 8px 16px;
+        font-size: 13px;
+      }
+      .btn-danger {
+        background: #a33;
+      }
+      .btn-danger:hover {
+        background: #7a1f1f;
+      }
+      #login-screen {
+        max-width: 380px;
+        margin: 100px auto;
+      }
+      .admin-msg {
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      .admin-msg.error {
+        color: #a33;
+      }
+      .admin-msg.success {
+        color: #4a7a4a;
+      }
+      .hidden {
+        display: none !important;
+      }
+      .admin-header-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+      }
+      .status-select {
+        padding: 6px 10px;
+        border-radius: 6px;
+        border: 1px solid rgba(0, 0, 0, 0.15);
+        font-size: 13px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="page-container">
+      <header>
+        <a href="index.html" class="logo">
+          <img class="logo-mark" src="favicon.png" width="30" height="30" alt="TRIORA logo" />
+          <span class="logo-text">TRIORA</span>
+        </a>
+        <nav>
+          <a href="index.html">Back to Site</a>
+        </nav>
+      </header>
+
+      <!-- ===== LOGIN SCREEN ===== -->
+      <div id="login-screen" class="admin-section hidden">
+        <h2>Admin Login</h2>
+        <form id="login-form" class="admin-form">
+          <div class="admin-form-row full">
+            <div>
+              <label>Email</label>
+              <input type="email" name="email" required />
+            </div>
+          </div>
+          <div class="admin-form-row full">
+            <div>
+              <label>Password</label>
+              <input type="password" name="password" required />
+            </div>
+          </div>
+          <button type="submit">Log In</button>
+          <p id="login-msg" class="admin-msg"></p>
+        </form>
+        <p style="margin-top: 20px; font-size: 13px; color: #7c8a78">
+          No account yet? Use the same form — logging in with an email that
+          doesn't exist won't create one. To create your first admin
+          account, ask Claude, or register once via the terminal, then just
+          log in here from now on.
+        </p>
+      </div>
+
+      <!-- ===== ADMIN DASHBOARD (shown once logged in) ===== -->
+      <div id="admin-dashboard" class="admin-wrap hidden">
+        <div class="admin-header-row">
+          <h1 style="font-family: var(--font-display); font-size: 32px">
+            Admin Dashboard
+          </h1>
+          <button id="logout-btn" type="button" class="btn-sm">Log Out</button>
+        </div>
+
+        <!-- Add product -->
+        <section class="admin-section">
+          <h2>Add a Product</h2>
+          <form id="product-form" class="admin-form">
+            <div class="admin-form-row">
+              <div>
+                <label>Name</label>
+                <input type="text" name="name" required />
+              </div>
+              <div>
+                <label>Price (Rs.)</label>
+                <input type="number" name="price" min="0" step="1" required />
+              </div>
+            </div>
+            <div class="admin-form-row">
+              <div>
+                <label>Theme</label>
+                <select name="theme" required>
+                  <option value="Y2K">Y2K</option>
+                  <option value="Femme Fatale">Femme Fatale</option>
+                  <option value="Whimsical">Whimsical</option>
+                </select>
+              </div>
+              <div>
+                <label>Tag (optional, e.g. "New")</label>
+                <input type="text" name="tag" />
+              </div>
+            </div>
+            <div class="admin-form-row">
+              <div>
+                <label>Sizes (comma separated)</label>
+                <input type="text" name="sizes" placeholder="S, M, L" />
+              </div>
+              <div>
+                <label>Stock</label>
+                <input type="number" name="stock" min="0" step="1" value="0" required />
+              </div>
+            </div>
+            <div class="admin-form-row full">
+              <div>
+                <label>Image URLs (comma separated)</label>
+                <input type="text" name="images" placeholder="https://example.com/photo1.jpg, https://example.com/photo2.jpg" />
+              </div>
+            </div>
+            <div class="admin-form-row full">
+              <div>
+                <label>Description</label>
+                <textarea name="description" rows="3"></textarea>
+              </div>
+            </div>
+            <div class="admin-form-row full">
+              <div>
+                <label style="display:inline-flex; align-items:center; gap:8px; text-transform:none; font-size:14px;">
+                  <input type="checkbox" name="featured" style="width:auto" />
+                  Show on homepage (Featured)
+                </label>
+              </div>
+            </div>
+            <button type="submit">Add Product</button>
+            <p id="product-msg" class="admin-msg"></p>
+          </form>
+        </section>
+
+        <!-- Product list -->
+        <section class="admin-section">
+          <h2>Your Products</h2>
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th></th>
+                <th>Name</th>
+                <th>Theme</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Featured</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="products-table-body">
+              <tr><td colspan="7">Loading…</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- Orders -->
+        <section class="admin-section">
+          <h2>Orders</h2>
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Customer</th>
+                <th>Phone</th>
+                <th>Items</th>
+                <th>Total</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="orders-table-body">
+              <tr><td colspan="6">Loading…</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+    </div>
+
+    <script src="admin.js"></script>
+  </body>
+</html>
