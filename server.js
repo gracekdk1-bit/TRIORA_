@@ -33,6 +33,9 @@ app.use(
 // "/" will show your index.html. If you'd rather host the frontend
 // separately (e.g. GitHub Pages / Netlify), you can ignore this.
 app.use(express.static(path.join(__dirname, 'public')));
+app.get('/admin', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'admin.html'));
+});
 
 // --- API routes ---
 app.use('/api/auth', authRoutes);
